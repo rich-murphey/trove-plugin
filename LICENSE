@@ -1,0 +1,43 @@
+trove proprietary software licence
+
+Copyright (c) 2026 Rich Murphey. All rights reserved.
+
+"Software" means trove in source or binary form: the server, the command-line
+tools, the Claude Code plugin, the web site and every other file in this
+repository, together with any update to them.
+
+1. Grant. Rich Murphey ("Licensor") grants you a non-exclusive,
+   non-transferable, revocable licence to install and use the Software, only
+   while you hold a paid or free-tier subscription to trove, and only under
+   the subscription agreement at https://trove.sizz.com/terms. Without such a
+   subscription you have no licence.
+
+2. Restrictions. Except as the law of your jurisdiction allows despite this
+   clause, you may not:
+   (a) copy, distribute, sublicense, sell, lease, host for third parties or
+       otherwise make the Software available to anyone else;
+   (b) modify the Software or create derivative works of it;
+   (c) reverse engineer, decompile or disassemble the Software, or attempt to
+       derive its source code, models or activation keys;
+   (d) remove or alter any copyright, licence or attribution notice, or
+       circumvent the Software's subscription or activation checks.
+
+3. Ownership. The Software is licensed, not sold. Licensor keeps all right,
+   title and interest in it, except in the third-party components described
+   in NOTICE and LICENSES/, which remain under their own licences.
+
+4. Third-party components. Parts of the Software derive from claude-mem
+   (Copyright 2026 Alex Newman), licensed under Apache-2.0. Its licence text is in
+   LICENSES/claude-mem-Apache-2.0.txt and its attribution in NOTICE. Nothing
+   in this licence restricts rights that Apache-2.0 grants in claude-mem's own
+   code, or that other third-party licences grant in their components.
+
+5. Termination. This licence ends automatically if you breach it or your
+   subscription ends. On termination you must stop using the Software and
+   delete your copies.
+
+6. No warranty. The Software is provided "as is", without warranty of any
+   kind, express or implied, including merchantability, fitness for a
+   particular purpose and non-infringement. To the extent the law allows,
+   Licensor is not liable for any claim, damages or other liability arising
+   from the Software or its use.
