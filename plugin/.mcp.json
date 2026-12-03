@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "trove": {
+      "type": "http",
+      "url": "${user_config.server_url}/v1/mcp",
+      "headersHelper": "${CLAUDE_PLUGIN_ROOT}/scripts/mcp-headers.sh"
+    }
+  }
+}

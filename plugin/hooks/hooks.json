@@ -1,0 +1,204 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 30,
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/bootstrap.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 60,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; \"$HOME/.trove/bin/trove\" hook claude-code context --slot 1/4 || exit 0"
+          },
+          {
+            "type": "command",
+            "timeout": 60,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; \"$HOME/.trove/bin/trove\" hook claude-code context --slot 2/4 || exit 0"
+          },
+          {
+            "type": "command",
+            "timeout": 60,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; \"$HOME/.trove/bin/trove\" hook claude-code context --slot 3/4 || exit 0"
+          },
+          {
+            "type": "command",
+            "timeout": 60,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; \"$HOME/.trove/bin/trove\" hook claude-code context --slot 4/4 || exit 0"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; \"$HOME/.trove/bin/trove\" hook claude-code pre-workflow || exit 0"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:37877/v1/hooks/pre-agent",
+            "timeout": 15,
+            "headers": {
+              "Authorization": "Bearer $TROVE_HOOK_KEY"
+            },
+            "allowedEnvVars": [
+              "TROVE_HOOK_KEY"
+            ]
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|WebFetch|Read|Glob",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:37877/v1/hooks/tool",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $TROVE_HOOK_KEY"
+            },
+            "allowedEnvVars": [
+              "TROVE_HOOK_KEY"
+            ]
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 120,
+            "async": true,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; exec \"$HOME/.trove/bin/trove\" hook claude-code observation"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 120,
+            "async": true,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; exec \"$HOME/.trove/bin/trove\" hook claude-code observation"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:37877/v1/hooks/session-init?slot=1/4",
+            "timeout": 15,
+            "headers": {
+              "Authorization": "Bearer $TROVE_HOOK_KEY",
+              "X-Trove-Entrypoint": "$CLAUDE_CODE_ENTRYPOINT"
+            },
+            "allowedEnvVars": [
+              "TROVE_HOOK_KEY",
+              "CLAUDE_CODE_ENTRYPOINT"
+            ]
+          },
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:37877/v1/hooks/session-init?slot=2/4",
+            "timeout": 15,
+            "headers": {
+              "Authorization": "Bearer $TROVE_HOOK_KEY",
+              "X-Trove-Entrypoint": "$CLAUDE_CODE_ENTRYPOINT"
+            },
+            "allowedEnvVars": [
+              "TROVE_HOOK_KEY",
+              "CLAUDE_CODE_ENTRYPOINT"
+            ]
+          },
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:37877/v1/hooks/session-init?slot=3/4",
+            "timeout": 15,
+            "headers": {
+              "Authorization": "Bearer $TROVE_HOOK_KEY",
+              "X-Trove-Entrypoint": "$CLAUDE_CODE_ENTRYPOINT"
+            },
+            "allowedEnvVars": [
+              "TROVE_HOOK_KEY",
+              "CLAUDE_CODE_ENTRYPOINT"
+            ]
+          },
+          {
+            "type": "http",
+            "url": "http://127.0.0.1:37877/v1/hooks/session-init?slot=4/4",
+            "timeout": 15,
+            "headers": {
+              "Authorization": "Bearer $TROVE_HOOK_KEY",
+              "X-Trove-Entrypoint": "$CLAUDE_CODE_ENTRYPOINT"
+            },
+            "allowedEnvVars": [
+              "TROVE_HOOK_KEY",
+              "CLAUDE_CODE_ENTRYPOINT"
+            ]
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 120,
+            "async": true,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; exec \"$HOME/.trove/bin/trove\" hook claude-code summarize"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; exec \"$HOME/.trove/bin/trove\" hook claude-code session-end"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "async": true,
+            "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; exec \"$HOME/.trove/bin/trove\" hook claude-code pre-compact"
+          }
+        ]
+      }
+    ]
+  }
+}

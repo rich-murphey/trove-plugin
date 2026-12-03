@@ -1,0 +1,13 @@
+{
+  "name": "trove-plugin",
+  "owner": {
+    "name": "trove"
+  },
+  "plugins": [
+    {
+      "name": "trove",
+      "source": "./plugin",
+      "description": "Memory for Claude Code sessions: trove's hooks, MCP tools and skills."
+    }
+  ]
+}

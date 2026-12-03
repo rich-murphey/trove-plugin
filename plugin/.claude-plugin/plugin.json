@@ -1,0 +1,24 @@
+{
+  "name": "trove",
+  "version": "0.1.17",
+  "description": "Memory for Claude Code sessions: trove's hooks, MCP tools and a skill. Needs a trove account; the first session starts the login.",
+  "author": {
+    "name": "trove"
+  },
+  "repository": "https://github.com/rich-murphey/trove",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "memory",
+    "hooks",
+    "mcp"
+  ],
+  "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "trove server URL",
+      "description": "The trove server this host's hooks and MCP entry use. The default is a trove server on this host; a remote one is its http(s) URL, without a path or a trailing slash (the MCP entry appends /v1/mcp as is).",
+      "sensitive": false,
+      "default": "http://127.0.0.1:37877"
+    }
+  }
+}

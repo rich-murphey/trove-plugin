@@ -1,0 +1,7 @@
+{
+  "version": "0.1.15",
+  "binaries": {
+    "full/x86_64-unknown-linux-gnu": {"sha256": "f07a10ef4ed829ea06bc0f7e1e36226ceea2551a98e3d498e365c47d832ee25f", "size": 317589480},
+    "hook/x86_64-unknown-linux-gnu": {"sha256": "951a8401c4367f390c70db5c7b80549536031664123a50fbda5c2e5fcc8a9dc5", "size": 92787336}
+  }
+}
