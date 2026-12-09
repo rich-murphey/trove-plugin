@@ -1,6 +1,6 @@
 {
   "name": "trove",
-  "version": "0.1.19",
+  "version": "0.1.20",
   "description": "Memory for Claude Code sessions: trove's hooks, MCP tools and a skill. Needs a trove account; the first session starts the login.",
   "author": {
     "name": "trove"
