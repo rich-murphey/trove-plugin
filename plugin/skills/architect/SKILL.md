@@ -50,8 +50,8 @@ Order bodies rarely name a helper or a table, so read the code as well as the or
 4. **Attack each decision first.** A fresh sub-agent given the orders, the code and the claim, never your reasoning,
    tries to refute it. Send what survives, corrected for what it found.
 5. **Decide, then have it carried out**: one message per decision to each order's worker or filer, naming both orders:
-   `trove messages send --to <its address> --kind question --item <repo>#N "…"` (any session may send to any address,
-   only as itself; the reply closes it). A hold is a record, not a message: `trove hold set|release <repo>#N`, a release
+   `trove msg send --to <its tree> --ask --item <repo>#N "question: …"` (any session may send to any address; the
+   answer closes it). A hold is a record, not a message: `trove hold set|release <repo>#N`, a release
    only where the user's recorded ruling allows it. A changed requirement or scope goes to the user as one `Decision for you:` line.
    Independent arms of one experiment, and two orders meant to differ, are not overlaps: say so.
 
