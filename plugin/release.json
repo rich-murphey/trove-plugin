@@ -1,7 +1,7 @@
 {
-  "version": "0.1.19",
+  "version": "0.1.22",
   "binaries": {
-    "full/x86_64-unknown-linux-gnu": {"sha256": "6af584c4923c8a202efe15798412aef8ecdd1f16be3920681ce47f53783f60a6", "size": 319117240},
-    "hook/x86_64-unknown-linux-gnu": {"sha256": "fe15a9edc42fcb339eb619196d729913f4ecc209717d4f034951fbc9ad6ffecd", "size": 94318936}
+    "full/x86_64-unknown-linux-gnu": {"sha256": "d67cef6ccf5f77460caa205f4795ef601192b88ee23deefcc6bfe0f0dbb08f28", "size": 317460792},
+    "hook/x86_64-unknown-linux-gnu": {"sha256": "c3831c3bd5503a4f578f647877a361c00a531e7df10dbbaa5a8ff410db51dc7b", "size": 92913848}
   }
 }
