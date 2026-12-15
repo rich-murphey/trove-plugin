@@ -248,6 +248,15 @@
             "command": "[ -x \"$HOME/.trove/bin/trove\" ] || exit 0; exec \"$HOME/.trove/bin/trove\" hook claude-code pre-compact"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 5,
+            "command": "printf '%s\\n' 'Preserve all claims stated and later overturned (explicitly marking each as overturned with its corrected value), all claims stated as not yet verified (explicitly marking each as unverified), and all open tasks left undone at the end.'"
+          }
+        ]
       }
     ]
   }
